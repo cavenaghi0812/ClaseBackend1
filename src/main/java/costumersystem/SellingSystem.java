@@ -15,6 +15,17 @@ public class SellingSystem {
     static int quantity;
     static boolean state;
 
+    //atributos del cliente
+    static  int idClient;
+    static  String firstName;
+    static  String secondName;
+    static  String firstSurname;
+    static  String secondSurname;
+    static  String address;
+    static  String phone;
+    static  String cellPhone;
+    static  boolean stateClient;
+
     //llamar funciones
     public static void main(String[] args) {
         createProducts();
@@ -29,9 +40,22 @@ public class SellingSystem {
         int deleteid = input.nextInt();
         input.nextLine();
         deleteProducts(id);
+
+        createClients();
+        getClients();
+        System.out.println("Ingrese el id del cliente a actualizar");
+        int idClient = input.nextInt();
+        updateClients(idClient);
+
+        System.out.println("Ingrese el id del cliente a eliminar");
+        int deleteIdClient;
+        input.nextLine();
+        deleteClients(idClient);
+
+
     }
 
-    // metodos de la clase
+    // metodos de la clase producto
     public static void createProducts(){
         System.out.println("Ingrese el id del producto");
         id = input.nextInt();
@@ -98,6 +122,110 @@ public class SellingSystem {
             System.out.println("Producto no encontrado");
         }
     }
+
+    // metodos de la clase cliente
+    public static void createClients() {
+        System.out.println("Ingrese el id del cliente");
+        idClient = input.nextInt();
+        input.nextLine();
+        System.out.println("Ingrese el primer nombre del cliente");
+        firstName = input.nextLine();
+        System.out.println("Ingrese el segundo nombre del cliente");
+        secondName = input.nextLine();
+        input.nextLine();
+        System.out.println("Ingrese el primer apellido  del cliente");
+        firstSurname = input.nextLine();
+        input.nextLine();
+        System.out.println("Ingrese el segundo apellido del cliente");
+        secondSurname = input.nextLine();
+        input.nextLine();
+        System.out.println("Ingrese la dirección del cliente");
+        address = input.nextLine();
+        input.nextLine();
+        System.out.println("Ingrese el numero de telefono del cliente");
+        phone = input.nextLine();
+        input.nextLine();
+        System.out.println("Ingrese el numero de celular del cliente");
+        cellPhone = input.nextLine();
+        input.nextLine();
+        System.out.println("Ingrese el estado del cliente");
+        stateClient = input.nextBoolean();
+    }
+
+    // listar clientes
+    public static void getClients(){
+        System.out.println("Id: " + idClient + "\n" +
+                "Primer Nombre: " +  firstName + "\n" +
+                "Segundo Nombre: " + secondName + "\n" +
+                "Primer Apellido: " + firstSurname + "\n" +
+                "Segundo Apellido: " + secondSurname + "\n" +
+                "Dirección: " + address + "\n" +
+                "Telefono: " + phone + "\n" +
+                "Celular: " + cellPhone + "\n" +
+                "Estado Cliente: " + stateClient
+
+        );
+    }
+
+    // modificar productos
+    public static void updateClients(int findIdClient){
+
+        if(findIdClient==idClient){
+
+            System.out.println("Ingrese el id del cliente");
+            idClient = input.nextInt();
+            input.nextLine();
+            System.out.println("Ingrese el primer nombre del cliente");
+            firstName = input.nextLine();
+            System.out.println("Ingrese el segundo nombre del cliente");
+            secondName = input.nextLine();
+            input.nextLine();
+            System.out.println("Ingrese el primer apellido  del cliente");
+            firstSurname = input.nextLine();
+            input.nextLine();
+            System.out.println("Ingrese el segundo apellido del cliente");
+            secondSurname = input.nextLine();
+            input.nextLine();
+            System.out.println("Ingrese la dirección del cliente");
+            address = input.nextLine();
+            input.nextLine();
+            System.out.println("Ingrese el numero de telefono del cliente");
+            phone = input.nextLine();
+            input.nextLine();
+            System.out.println("Ingrese el numero de celular del cliente");
+            cellPhone = input.nextLine();
+            input.nextLine();
+            System.out.println("Ingrese el estado del cliente");
+            stateClient = input.nextBoolean();
+        }
+        else {
+            System.out.println("Cliente no encontrado");
+        }
+    }
+
+    //eliminar clientes
+    public static void deleteClients(int deleteIdClient){
+        if(deleteIdClient==id){
+
+            int idClient =0;
+            String firstName =" ";
+            String secondName =" ";
+            String firstSurname =" ";
+            String secondSurname =" ";
+            String address =" ";
+            String phone =" ";
+            String celPhone =" ";
+            boolean stateClient= false;
+
+
+            System.out.println("Cliente eliminado");
+        }
+        else {
+            System.out.println("Cliente no encontrado");
+        }
+
+
+
 
 
 
